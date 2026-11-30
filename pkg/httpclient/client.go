@@ -137,7 +137,8 @@ func parseTimeout(timeoutStr string) (time.Duration, error) {
 // httpClientFor returns an HTTP client that dials directly or via SOCKS5 when opts.Proxy is set.
 func httpClientFor(opts *RequestOptions) (*http.Client, error) {
 	tlsConfig := &tls.Config{
-		InsecureSkipVerify: opts.SkipTLSVerify,
+		InsecureSkipVerify: opts.SkipTLSVerify, //nolint // user-controlled flag; false by default
+		MinVersion:         tls.VersionTLS12,
 	}
 	transport := &http.Transport{
 		TLSClientConfig: tlsConfig,

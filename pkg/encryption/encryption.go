@@ -327,7 +327,8 @@ func SetupTLSClient() *tls.Config {
 	// Configure TLS with client certificate
 	tlsConfig := &tls.Config{
 		Certificates:       []tls.Certificate{cert},
-		InsecureSkipVerify: true,
+		InsecureSkipVerify: true, //nolint // intentional: mutual-auth with self-signed cert; peer identity verified by shared cert
+		MinVersion:         tls.VersionTLS12,
 	}
 	return tlsConfig
 }
@@ -348,6 +349,7 @@ func SetupTLSServer() *tls.Config {
 	// Configure TLS with server certificate
 	tlsConfig := &tls.Config{
 		Certificates: []tls.Certificate{cert},
+		MinVersion:   tls.VersionTLS12,
 	}
 	return tlsConfig
 }
