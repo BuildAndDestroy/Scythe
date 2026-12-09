@@ -10,7 +10,7 @@ import (
 	"fmt"
 	"io"
 	"log"
-	"math/rand"
+	"math/rand/v2"
 	"net"
 	"net/http"
 	"os"
@@ -94,7 +94,7 @@ func (ro *RequestOptions) SelectRandomDirectory() string {
 	if len(ro.Directories) == 0 {
 		return ""
 	}
-	return ro.Directories[rand.Intn(len(ro.Directories))]
+	return ro.Directories[rand.IntN(len(ro.Directories))]
 }
 
 func parseHeaders(headerStr string) map[string]string {
