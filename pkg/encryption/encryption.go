@@ -92,7 +92,7 @@ func GenerateServerCertificateWithCA() {
 	}
 
 	// Generate server private key
-	serverKey, err := rsa.GenerateKey(rand.Reader, 2048)
+	serverKey, err := rsa.GenerateKey(rand.Reader, 3072)
 	if err != nil {
 		log.Fatalln(err)
 	}
@@ -164,7 +164,7 @@ func GenerateClientCertificateWithCA() {
 	}
 
 	// Generate client private key
-	clientKey, err := rsa.GenerateKey(rand.Reader, 2048)
+	clientKey, err := rsa.GenerateKey(rand.Reader, 3072)
 	if err != nil {
 		log.Fatalln(err)
 	}
@@ -207,7 +207,7 @@ func GenerateClientCertificateWithCA() {
 
 func GenerateSelfSignedServerCert() ([]byte, []byte, error) {
 	// Generate server private key
-	serverKey, err := rsa.GenerateKey(rand.Reader, 2048)
+	serverKey, err := rsa.GenerateKey(rand.Reader, 3072)
 	if err != nil {
 		log.Fatalln(err)
 	}
@@ -261,7 +261,7 @@ func GenerateSelfSignedServerCert() ([]byte, []byte, error) {
 
 func GenerateSelfSignedClientCert() ([]byte, []byte, error) {
 	// Generate client private key
-	clientKey, err := rsa.GenerateKey(rand.Reader, 2048)
+	clientKey, err := rsa.GenerateKey(rand.Reader, 3072)
 	if err != nil {
 		log.Fatalln(err)
 	}
